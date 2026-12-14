@@ -1,4 +1,4 @@
-package com.stockmonitor.market;
+package com.stockmonitor.exception;
 
 /** The market data source failed (network problem, rate limit, bad API key, ...). */
 public class MarketDataException extends RuntimeException {

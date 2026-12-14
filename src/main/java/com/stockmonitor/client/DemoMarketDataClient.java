@@ -1,4 +1,4 @@
-package com.stockmonitor.market;
+package com.stockmonitor.client;
 
 import java.time.DayOfWeek;
 import java.time.Instant;
@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+
+import com.stockmonitor.model.PricePoint;
+import com.stockmonitor.model.Quote;
 
 /**
  * Made-up market data for development, tests and running without an API key.

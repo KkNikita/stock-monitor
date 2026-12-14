@@ -1,9 +1,11 @@
-package com.stockmonitor.watchlist;
+package com.stockmonitor.config;
 
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
+
+import com.stockmonitor.service.WatchlistService;
 
 /** On start-up an empty watchlist gets a few well-known tickers, so the page is not empty. */
 @Component

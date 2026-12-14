@@ -1,4 +1,4 @@
-package com.stockmonitor;
+package com.stockmonitor.controller;
 
 import java.util.Map;
 
@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.stockmonitor.market.MarketDataException;
-import com.stockmonitor.market.SymbolNotFoundException;
+import com.stockmonitor.exception.MarketDataException;
+import com.stockmonitor.exception.SymbolNotFoundException;
 
 /**
  * Turns errors into JSON responses of the form {"message": "..."}, which is what the

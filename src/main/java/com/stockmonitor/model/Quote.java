@@ -1,4 +1,4 @@
-package com.stockmonitor.market;
+package com.stockmonitor.model;
 
 /**
  * Current price information for one stock.

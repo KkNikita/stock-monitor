@@ -1,4 +1,4 @@
-package com.stockmonitor.watchlist;
+package com.stockmonitor.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -18,8 +18,9 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.stockmonitor.market.MarketDataService;
-import com.stockmonitor.market.SymbolNotFoundException;
+import com.stockmonitor.exception.SymbolNotFoundException;
+import com.stockmonitor.model.WatchlistItem;
+import com.stockmonitor.repository.WatchlistRepository;
 
 class WatchlistServiceTest {
 

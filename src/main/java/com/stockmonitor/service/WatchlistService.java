@@ -1,4 +1,4 @@
-package com.stockmonitor.watchlist;
+package com.stockmonitor.service;
 
 import java.util.List;
 
@@ -7,8 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.stockmonitor.market.MarketDataService;
-import com.stockmonitor.market.Symbols;
+import com.stockmonitor.model.Symbols;
+import com.stockmonitor.model.WatchlistItem;
+import com.stockmonitor.repository.WatchlistRepository;
 
 /**
  * The rules of the watchlist: which tickers are valid, no duplicates, a maximum size.

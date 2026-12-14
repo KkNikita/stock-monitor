@@ -1,4 +1,4 @@
-package com.stockmonitor.watchlist;
+package com.stockmonitor.controller;
 
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
@@ -18,6 +18,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.stockmonitor.service.WatchlistService;
 
 @WebMvcTest(WatchlistController.class)
 class WatchlistControllerTest {

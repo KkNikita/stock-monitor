@@ -1,10 +1,13 @@
-package com.stockmonitor.market;
+package com.stockmonitor.client;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+
+import com.stockmonitor.model.PricePoint;
+import com.stockmonitor.model.Quote;
 
 class DemoMarketDataClientTest {
 

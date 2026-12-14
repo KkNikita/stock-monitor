@@ -1,4 +1,4 @@
-package com.stockmonitor.watchlist;
+package com.stockmonitor.controller;
 
 import java.util.List;
 
@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.stockmonitor.model.WatchlistEntry;
+import com.stockmonitor.service.WatchlistService;
 
 /** REST endpoints for adding and removing tickers. The rules live in {@link WatchlistService}. */
 @RestController

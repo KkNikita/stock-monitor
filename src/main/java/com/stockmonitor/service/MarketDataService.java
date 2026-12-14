@@ -1,4 +1,4 @@
-package com.stockmonitor.market;
+package com.stockmonitor.service;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -9,6 +9,11 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import com.stockmonitor.client.MarketDataClient;
+import com.stockmonitor.exception.MarketDataException;
+import com.stockmonitor.model.PricePoint;
+import com.stockmonitor.model.Quote;
 
 /**
  * Adds a small in-memory cache in front of the market data source.

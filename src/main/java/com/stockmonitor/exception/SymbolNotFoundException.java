@@ -1,4 +1,4 @@
-package com.stockmonitor.market;
+package com.stockmonitor.exception;
 
 /** The market data source does not know the requested ticker. */
 public class SymbolNotFoundException extends MarketDataException {

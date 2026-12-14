@@ -1,4 +1,4 @@
-package com.stockmonitor.market;
+package com.stockmonitor.model;
 
 import java.util.Locale;
 import java.util.regex.Pattern;

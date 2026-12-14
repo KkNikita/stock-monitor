@@ -1,4 +1,4 @@
-package com.stockmonitor.market;
+package com.stockmonitor.controller;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -13,7 +13,12 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.stockmonitor.watchlist.WatchlistService;
+import com.stockmonitor.exception.MarketDataException;
+import com.stockmonitor.exception.SymbolNotFoundException;
+import com.stockmonitor.model.PricePoint;
+import com.stockmonitor.model.Quote;
+import com.stockmonitor.service.MarketDataService;
+import com.stockmonitor.service.WatchlistService;
 
 @WebMvcTest(MarketController.class)
 class MarketControllerTest {

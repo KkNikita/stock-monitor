@@ -1,4 +1,4 @@
-package com.stockmonitor.watchlist;
+package com.stockmonitor.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

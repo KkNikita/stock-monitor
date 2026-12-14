@@ -1,6 +1,11 @@
-package com.stockmonitor.market;
+package com.stockmonitor.client;
 
 import java.util.List;
+
+import com.stockmonitor.exception.MarketDataException;
+import com.stockmonitor.exception.SymbolNotFoundException;
+import com.stockmonitor.model.PricePoint;
+import com.stockmonitor.model.Quote;
 
 /**
  * Source of market data. The rest of the application only knows this interface, so the
