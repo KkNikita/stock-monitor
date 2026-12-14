@@ -27,7 +27,7 @@ class WatchlistServiceTest {
     }
 
     @Test
-    void addStoresTheSymbolTrimmedAndUpperCased() {
+    void given_symbolWithSpacesAndLowerCase_when_add_then_storesItTrimmedAndUpperCased() {
         String added = watchlist.add("  aapl ");
 
         assertThat(added).isEqualTo("AAPL");
@@ -35,19 +35,19 @@ class WatchlistServiceTest {
     }
 
     @Test
-    void addRejectsDuplicates() {
+    void given_symbolAlreadyOnWatchlist_when_addAgain_then_conflict() {
         watchlist.add("AAPL");
 
         assertStatus(HttpStatus.CONFLICT, () -> watchlist.add("aapl"));
     }
 
     @Test
-    void addRejectsInvalidSymbols() {
+    void given_invalidSymbol_when_add_then_badRequest() {
         assertStatus(HttpStatus.BAD_REQUEST, () -> watchlist.add("12$"));
     }
 
     @Test
-    void addRejectsSymbolsOverTheLimit() {
+    void given_fullWatchlist_when_add_then_badRequest() {
         watchlist.add("AAPL");
         watchlist.add("MSFT");
 
@@ -55,7 +55,7 @@ class WatchlistServiceTest {
     }
 
     @Test
-    void unknownTickerIsNotStored() {
+    void given_unknownTicker_when_add_then_throwsAndNothingIsStored() {
         when(marketData.getQuote("NOPE")).thenThrow(new SymbolNotFoundException("NOPE"));
 
         assertThatThrownBy(() -> watchlist.add("NOPE")).isInstanceOf(SymbolNotFoundException.class);
@@ -63,7 +63,7 @@ class WatchlistServiceTest {
     }
 
     @Test
-    void removeDeletesTheSymbol() {
+    void given_symbolOnWatchlist_when_remove_then_itIsGone() {
         watchlist.add("AAPL");
 
         watchlist.remove("aapl");
@@ -72,12 +72,12 @@ class WatchlistServiceTest {
     }
 
     @Test
-    void removeOfAMissingSymbolIsNotFound() {
+    void given_symbolNotOnWatchlist_when_remove_then_notFound() {
         assertStatus(HttpStatus.NOT_FOUND, () -> watchlist.remove("AAPL"));
     }
 
     @Test
-    void defaultsAreAddedOnlyToAnEmptyWatchlist() {
+    void given_emptyWatchlist_when_defaultsAddedTwice_then_theyAppearOnce() {
         watchlist.addDefaultsIfEmpty();
         assertThat(watchlist.list()).containsExactly("AAPL", "MSFT", "TSLA");
 

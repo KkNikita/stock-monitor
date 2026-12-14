@@ -28,7 +28,7 @@ class MarketControllerTest {
     private MarketDataService marketData;
 
     @Test
-    void quotesAreReturnedForTheWatchlist() throws Exception {
+    void given_symbolOnWatchlist_when_getQuotes_then_returnsItsQuote() throws Exception {
         when(watchlist.list()).thenReturn(List.of("AAPL"));
         when(marketData.getQuotes(List.of("AAPL")))
                 .thenReturn(List.of(new Quote("AAPL", "Apple Inc", 200.0, 1.5, 0.75, null)));
@@ -41,7 +41,7 @@ class MarketControllerTest {
     }
 
     @Test
-    void historyIsReturnedForTheNormalisedSymbol() throws Exception {
+    void given_lowerCaseSymbol_when_getHistory_then_returnsPricePoints() throws Exception {
         when(marketData.getHistory("AAPL")).thenReturn(
                 List.of(new PricePoint("2026-12-10", 270.0), new PricePoint("2026-12-11", 272.1)));
 
@@ -52,13 +52,13 @@ class MarketControllerTest {
     }
 
     @Test
-    void invalidSymbolReturns400() throws Exception {
+    void given_invalidSymbol_when_getHistory_then_badRequest() throws Exception {
         mvc.perform(get("/api/history/12$"))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
-    void unknownSymbolReturns404() throws Exception {
+    void given_unknownSymbol_when_getHistory_then_notFound() throws Exception {
         when(marketData.getHistory("NOPE")).thenThrow(new SymbolNotFoundException("NOPE"));
 
         mvc.perform(get("/api/history/NOPE"))
@@ -67,7 +67,7 @@ class MarketControllerTest {
     }
 
     @Test
-    void dataSourceFailureReturns502() throws Exception {
+    void given_failingDataSource_when_getHistory_then_badGateway() throws Exception {
         when(marketData.getHistory("AAPL")).thenThrow(new MarketDataException("rate limit reached"));
 
         mvc.perform(get("/api/history/AAPL"))

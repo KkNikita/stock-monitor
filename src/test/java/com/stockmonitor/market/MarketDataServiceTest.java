@@ -25,7 +25,7 @@ class MarketDataServiceTest {
     }
 
     @Test
-    void secondCallWithinTtlUsesTheCache() {
+    void given_freshCachedQuote_when_getQuoteTwice_then_apiIsCalledOnce() {
         when(client.getQuote("AAPL")).thenReturn(APPLE);
         MarketDataService service = new MarketDataService(client, 60, 3600);
 
@@ -36,7 +36,7 @@ class MarketDataServiceTest {
     }
 
     @Test
-    void expiredCacheEntryIsFetchedAgain() {
+    void given_expiredCachedQuote_when_getQuote_then_apiIsCalledAgain() {
         when(client.getQuote("AAPL")).thenReturn(APPLE);
         MarketDataService service = new MarketDataService(client, 0, 0); // ttl 0 = always expired
 
@@ -47,7 +47,7 @@ class MarketDataServiceTest {
     }
 
     @Test
-    void whenTheApiFailsTheLastKnownPriceIsReturnedWithANote() {
+    void given_cachedQuoteAndFailingApi_when_getQuote_then_lastKnownPriceWithNote() {
         when(client.getQuote("AAPL"))
                 .thenReturn(APPLE)
                 .thenThrow(new MarketDataException("rate limit reached"));
@@ -61,7 +61,7 @@ class MarketDataServiceTest {
     }
 
     @Test
-    void whenTheApiFailsAndNothingIsCachedTheErrorIsPassedOn() {
+    void given_failingApiAndEmptyCache_when_getQuote_then_throws() {
         when(client.getQuote("AAPL")).thenThrow(new MarketDataException("api down"));
         MarketDataService service = new MarketDataService(client, 60, 3600);
 
@@ -71,7 +71,7 @@ class MarketDataServiceTest {
     }
 
     @Test
-    void oneFailingSymbolDoesNotBreakTheWholeList() {
+    void given_oneFailingSymbol_when_getQuotes_then_otherSymbolsStillReturned() {
         when(client.getQuote("AAPL")).thenReturn(APPLE);
         when(client.getQuote("BAD")).thenThrow(new SymbolNotFoundException("BAD"));
         MarketDataService service = new MarketDataService(client, 60, 3600);
@@ -85,7 +85,7 @@ class MarketDataServiceTest {
     }
 
     @Test
-    void historyIsCached() {
+    void given_cachedHistory_when_getHistoryTwice_then_apiIsCalledOnce() {
         when(client.getHistory(anyString())).thenReturn(List.of(new PricePoint("2026-01-02", 100.0)));
         MarketDataService service = new MarketDataService(client, 60, 3600);
 

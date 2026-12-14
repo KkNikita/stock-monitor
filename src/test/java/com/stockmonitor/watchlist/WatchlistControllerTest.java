@@ -29,7 +29,7 @@ class WatchlistControllerTest {
     private WatchlistService watchlist;
 
     @Test
-    void listReturnsTheSymbols() throws Exception {
+    void given_twoSymbols_when_getWatchlist_then_returnsBoth() throws Exception {
         when(watchlist.list()).thenReturn(List.of("AAPL", "MSFT"));
 
         mvc.perform(get("/api/watchlist"))
@@ -39,7 +39,7 @@ class WatchlistControllerTest {
     }
 
     @Test
-    void addReturns201WithTheNormalisedSymbol() throws Exception {
+    void given_validSymbol_when_postWatchlist_then_created() throws Exception {
         when(watchlist.add("aapl")).thenReturn("AAPL");
 
         mvc.perform(post("/api/watchlist")
@@ -50,7 +50,7 @@ class WatchlistControllerTest {
     }
 
     @Test
-    void ruleViolationsBecomeAnErrorWithAMessage() throws Exception {
+    void given_duplicateSymbol_when_postWatchlist_then_conflictWithMessage() throws Exception {
         when(watchlist.add("AAPL"))
                 .thenThrow(new ResponseStatusException(HttpStatus.CONFLICT, "AAPL is already on the watchlist"));
 
@@ -62,13 +62,13 @@ class WatchlistControllerTest {
     }
 
     @Test
-    void deleteReturns204() throws Exception {
+    void given_symbolOnWatchlist_when_deleteSymbol_then_noContent() throws Exception {
         mvc.perform(delete("/api/watchlist/AAPL"))
                 .andExpect(status().isNoContent());
     }
 
     @Test
-    void deleteOfAMissingSymbolReturns404() throws Exception {
+    void given_symbolNotOnWatchlist_when_deleteSymbol_then_notFound() throws Exception {
         doThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "AAPL is not on the watchlist"))
                 .when(watchlist).remove("AAPL");
 

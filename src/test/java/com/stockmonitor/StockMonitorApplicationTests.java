@@ -8,6 +8,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 class StockMonitorApplicationTests {
 
     @Test
-    void contextLoads() {
+    void given_application_when_started_then_contextLoads() {
     }
 }

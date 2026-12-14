@@ -11,7 +11,7 @@ class DemoMarketDataClientTest {
     private final DemoMarketDataClient client = new DemoMarketDataClient();
 
     @Test
-    void historyHasThirtyPositivePricesOldestFirst() {
+    void given_symbol_when_getHistory_then_thirtyPositivePricesOldestFirst() {
         List<PricePoint> history = client.getHistory("AAPL");
 
         assertThat(history).hasSize(30);
@@ -20,7 +20,7 @@ class DemoMarketDataClientTest {
     }
 
     @Test
-    void quoteIsMarkedAsDemoData() {
+    void given_symbol_when_getQuote_then_markedAsDemoData() {
         Quote quote = client.getQuote("AAPL");
 
         assertThat(quote.symbol()).isEqualTo("AAPL");
